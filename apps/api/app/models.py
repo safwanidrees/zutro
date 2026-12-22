@@ -63,6 +63,18 @@ class User(Base):
     created_at: Mapped[datetime] = _created()
 
 
+class UserSession(Base):
+    """[SEC] One logged-in browser. Stores the hash of the cookie token, never the token itself."""
+
+    __tablename__ = "user_sessions"
+    token_hash: Mapped[str] = mapped_column(String(64), primary_key=True)  # SHA-256, hex
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), index=True
+    )
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[datetime] = _created()
+
+
 class Event(Base):
     __tablename__ = "events"
     id: Mapped[uuid.UUID] = _uuid()
