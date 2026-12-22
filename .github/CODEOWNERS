@@ -1,0 +1,17 @@
+# Reviewers are requested automatically for these paths.
+# TODO: replace the placeholders with real GitHub usernames.
+#   @ABUBAKER_GITHUB → Abubaker (web lead)
+#   @safwanidrees    → Safwan   (backend + AI lead)
+#   @HUZAIFA_GITHUB  → Huzaifa  (security lead)
+
+*                                 @ABUBAKER_GITHUB @safwanidrees @HUZAIFA_GITHUB
+
+/apps/web/                        @ABUBAKER_GITHUB
+/apps/api/                        @safwanidrees
+/apps/api/app/schemas.py          @safwanidrees @ABUBAKER_GITHUB
+
+# Security-critical
+/packages/qr/                     @HUZAIFA_GITHUB
+/apps/api/app/security/           @HUZAIFA_GITHUB
+/apps/api/app/routers/checkin.py  @HUZAIFA_GITHUB @safwanidrees
+/apps/web/src/app/scan/           @ABUBAKER_GITHUB @HUZAIFA_GITHUB
