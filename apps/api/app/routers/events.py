@@ -2,9 +2,11 @@
 
 import uuid
 
-from fastapi import APIRouter, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, status
 
+from app.models import UserRole
 from app.schemas import EventCreate, EventOut
+from app.security.sessions import require_role
 
 router = APIRouter(prefix="/events", tags=["events"])
 
@@ -16,9 +18,13 @@ def list_events() -> list[EventOut]:
     raise NOT_YET
 
 
-@router.post("", response_model=EventOut, status_code=status.HTTP_201_CREATED)
+@router.post(
+    "",
+    response_model=EventOut,
+    status_code=status.HTTP_201_CREATED,
+    dependencies=[Depends(require_role(UserRole.organizer))],
+)
 def create_event(body: EventCreate) -> EventOut:
-    # TODO(security): organizer role required
     raise NOT_YET
 
 

@@ -5,9 +5,42 @@ The website generates its TypeScript types from that: `npm run api:types`.
 
 import uuid
 from datetime import datetime
-from typing import Literal
+from typing import Annotated, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, StringConstraints
+
+Email = Annotated[
+    str,
+    StringConstraints(
+        strip_whitespace=True,
+        to_lower=True,
+        max_length=320,
+        pattern=r"^[^\s@\x00-\x1f]+@[^\s@\x00-\x1f]+\.[^\s@\x00-\x1f]+$",
+    ),
+]
+
+
+class RegisterRequest(BaseModel):
+    email: Email
+    password: str = Field(min_length=8, max_length=128)
+    name: Annotated[
+        str,
+        StringConstraints(
+            strip_whitespace=True, min_length=1, max_length=120, pattern=r"^[^\x00-\x1f]+$"
+        ),
+    ]
+
+
+class LoginRequest(BaseModel):
+    email: Email
+    password: str = Field(max_length=128)
+
+
+class UserOut(BaseModel):
+    id: uuid.UUID
+    email: str
+    name: str | None
+    role: Literal["attendee", "organizer", "door_staff"]
 
 
 class EventCreate(BaseModel):
