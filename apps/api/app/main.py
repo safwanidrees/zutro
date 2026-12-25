@@ -1,8 +1,10 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.config import settings
-from app.routers import checkin, events, health
+from app.config import check_production_settings, settings
+from app.routers import auth, checkin, events, health
+
+check_production_settings(settings)
 
 app = FastAPI(
     title="Zutro API",
@@ -19,5 +21,6 @@ app.add_middleware(
 )
 
 app.include_router(health.router)
+app.include_router(auth.router)
 app.include_router(events.router)
 app.include_router(checkin.router)

@@ -20,6 +20,7 @@
 5. Run the checks for your part:
    - Website: `npm run lint && npm run typecheck && npm test && npm run build`
    - Server: `npm run lint:api && npm run test:api`
+     (login tests need a local Postgres: run `createdb zutro_test` once, or set `TEST_DATABASE_URL`; without it they are skipped)
 6. Push and open a PR. Fill in the template and add screenshots for UI changes.
 7. **At least one other person reviews.** Anything touching tickets, check-in or login needs Huzaifa's review.
 8. Squash-merge once CI is green and the PR is approved. Delete the branch.

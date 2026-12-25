@@ -18,5 +18,6 @@ export async function api<T>(path: string, init?: RequestInit): Promise<T> {
     headers: { "Content-Type": "application/json", ...init?.headers },
   });
   if (!res.ok) throw new ApiError(res.status, await res.text());
+  if (res.status === 204) return undefined as T; // e.g. logout: no body to parse
   return res.json() as Promise<T>;
 }
