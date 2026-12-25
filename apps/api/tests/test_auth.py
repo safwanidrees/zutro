@@ -6,7 +6,7 @@ from sqlalchemy import select, update
 
 from app.config import Settings, check_production_settings
 from app.models import User, UserRole, UserSession
-from app.security.rate_limit import RateLimiter
+from app.security.rate_limit import RateLimiter, register_limiter
 from app.security.sessions import COOKIE_NAME
 
 ANNA = {"email": "anna@example.edu", "password": "correct horse", "name": "Anna"}
@@ -106,6 +106,13 @@ def test_password_guessing_is_limited(client, anna):
     # Other accounts are not affected
     other = LOGIN | {"email": "ben@example.edu"}
     assert client.post("/auth/login", json=other).status_code == 401
+
+
+def test_registration_is_limited(client, monkeypatch):
+    monkeypatch.setattr(register_limiter, "limit", 1)
+    assert client.post("/auth/register", json=ANNA).status_code == 201
+    other = ANNA | {"email": "ben@example.edu"}
+    assert client.post("/auth/register", json=other).status_code == 429
 
 
 def test_rate_limit_window_expires_and_memory_is_bounded():

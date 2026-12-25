@@ -11,6 +11,7 @@
 | Attendee opens organizer pages | Changing URLs | Role checks on the **server**, not just hidden buttons | 🟡 checks built and tested (`app/security/sessions.py`); every new endpoint must use them |
 | Password guessing | Brute force on login | Argon2 hashes, 10 tries per account per 15 min | ✅ (no per-IP limit yet) |
 | Stolen login | Copied cookie or leaked database | HttpOnly cookie, only its hash stored, logout ends the session on the server | ✅ |
+| Sign-up flood | Many registrations keep the server busy hashing passwords | At most 60 new accounts per minute in total | ✅ (no per-IP limit yet) |
 | Weak ticket key | Server started without `QR_MASTER_KEY` | Production refuses to start | ✅ |
 | Registering someone else's email | Account made with a stranger's address | Confirm the address by email | ⏳ needs emails (week 3) |
 | Leaked secrets | Key committed to GitHub | `.env` git-ignored, secrets only in Vercel/Render | ✅ |

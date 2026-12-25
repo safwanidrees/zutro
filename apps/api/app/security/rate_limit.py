@@ -54,3 +54,5 @@ class RateLimiter:
 
 # Per account, not per IP address: behind Render and Vercel the server sees the proxy's address.
 login_limiter = RateLimiter(limit=10, window_seconds=15 * 60)
+# One shared cap for everyone: hashing passwords is slow, so a flood of sign-ups could block logins.
+register_limiter = RateLimiter(limit=60, window_seconds=60)

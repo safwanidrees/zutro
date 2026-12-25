@@ -7,7 +7,7 @@ from sqlalchemy.exc import IntegrityError
 from app.models import User, UserRole
 from app.schemas import LoginRequest, RegisterRequest, UserOut
 from app.security.passwords import hash_password, verify_password
-from app.security.rate_limit import login_limiter
+from app.security.rate_limit import login_limiter, register_limiter
 from app.security.sessions import CurrentUser, Db, end_session, start_session
 
 router = APIRouter(prefix="/auth", tags=["auth"])
@@ -15,6 +15,11 @@ router = APIRouter(prefix="/auth", tags=["auth"])
 
 @router.post("/register", response_model=UserOut, status_code=status.HTTP_201_CREATED)
 def register(body: RegisterRequest, response: Response, db: Db) -> User:
+    if not register_limiter.hit("all"):
+        raise HTTPException(
+            status.HTTP_429_TOO_MANY_REQUESTS,
+            "Too many new accounts right now. Try again in a minute.",
+        )
     # Everyone starts as an attendee. Other roles are given with app/security/set_role.py.
     user = User(
         email=body.email,
